@@ -25,7 +25,7 @@ export const CONTROLS: Ctrl[] = [
   { key: 'count', label: 'Amount', type: 'range', min: 50, max: 1500, step: 10 },
   { key: 'size', label: 'Star size', type: 'range', min: 0.5, max: 4, step: 0.1 },
   { key: 'opacity', label: 'Opacity', type: 'range', min: 0.1, max: 1, step: 0.01 },
-  { group: 'Colour' },
+  { group: 'Color' },
   { key: 'colors', label: 'Colours', type: 'colors' },
   { key: 'white', label: 'White stars', type: 'range', min: 0, max: 1, step: 0.01 },
   { group: 'Motion' },

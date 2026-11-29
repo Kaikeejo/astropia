@@ -54,7 +54,7 @@ export const CONTROLS: Ctrl[] = [
   { key: 'scale', label: 'Design size', type: 'range', min: 0.4, max: 3, step: 0.05 },
   { key: 'focusX', label: 'Position X', type: 'range', min: 0, max: 1, step: 0.01 },
   { key: 'focusY', label: 'Position Y', type: 'range', min: 0, max: 1, step: 0.01 },
-  { group: 'Colour' },
+  { group: 'Color' },
   { key: 'colors', label: 'Colours', type: 'colors' },
   { key: 'colorMode', label: 'Colour mode', type: 'select', options: ['mixed', 'split', 'solo'] },
   { key: 'highlights', label: 'White pixels', type: 'range', min: 0, max: 40, step: 1 },

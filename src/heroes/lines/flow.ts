@@ -30,7 +30,7 @@ export const CONTROLS: Ctrl[] = [
   { key: 'direction', label: 'Direction', type: 'range', min: 0, max: 360, step: 1 },
   { key: 'drift', label: 'Pull in direction', type: 'range', min: 0, max: 1, step: 0.01 },
   { key: 'spawn', label: 'Start from', type: 'select', options: ['anywhere', 'bottom', 'left'] },
-  { group: 'Colour' },
+  { group: 'Color' },
   { key: 'colors', label: 'Colours', type: 'colors' },
   { key: 'white', label: 'White lines', type: 'range', min: 0, max: 1, step: 0.01 },
   { group: 'Lines' },

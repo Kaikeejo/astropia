@@ -26,7 +26,7 @@ export const CONTROLS: Ctrl[] = [
   { key: 'size', label: 'Particle size', type: 'range', min: 0.5, max: 6, step: 0.1 },
   { key: 'glow', label: 'Glow', type: 'range', min: 0, max: 2, step: 0.01 },
   { key: 'opacity', label: 'Opacity', type: 'range', min: 0.05, max: 1, step: 0.01 },
-  { group: 'Colour' },
+  { group: 'Color' },
   { key: 'colors', label: 'Colours', type: 'colors' },
   { key: 'white', label: 'White sparks', type: 'range', min: 0, max: 1, step: 0.01 },
   { group: 'Shape' },

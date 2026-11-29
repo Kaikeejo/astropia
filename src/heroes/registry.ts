@@ -13,6 +13,9 @@ const ENGINES: Record<string, () => Promise<{ mount: Mount }>> = {
   waves: () => import('./lines/waves') as any,
   grid: () => import('./lines/grid') as any,
   topo: () => import('./lines/topo') as any,
+  'particle-text': () => import('./particles/text') as any,
+  gravity: () => import('./particles/gravity') as any,
+  dots: () => import('./particles/dots') as any,
 };
 
 export type HeroEl = HTMLElement & { hero?: HeroInstance; heroReady?: Promise<HeroInstance> };

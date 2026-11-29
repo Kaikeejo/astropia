@@ -16,7 +16,7 @@ const heroes = defineCollection({
     pattern,
     likes: z.number(),
     order: z.number(),
-    engine: z.enum(['pixel-field', 'warp', 'constellation', 'nebula', 'black-hole', 'flow', 'waves', 'grid', 'topo']).optional(), // live hero: gets its own page at /heroes/<id>
+    engine: z.enum(['pixel-field', 'warp', 'constellation', 'nebula', 'black-hole', 'flow', 'waves', 'grid', 'topo', 'particle-text', 'gravity', 'dots']).optional(), // live hero: gets its own page at /heroes/<id>
     settings: z.record(z.string(), z.any()).optional(), // engine settings (preset) for this hero
   }),
 });

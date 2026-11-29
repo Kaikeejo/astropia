@@ -75,6 +75,11 @@ const preset = { ...defaults, ...settings };
         c.options.forEach((o) => sel.append(new Option(o[0].toUpperCase() + o.slice(1), o, false, S[c.key] === o)));
         sel.addEventListener('change', () => hf().update({ [c.key]: sel.value }));
         row.append(sel);
+      } else if (c.type === 'text') {
+        const input = Object.assign(document.createElement('input'), { type: 'text', value: String(S[c.key] ?? ''), maxLength: c.maxLength ?? 24 });
+        input.className = 'ctrl__text';
+        input.addEventListener('input', () => hf().update({ [c.key]: input.value }));
+        row.append(input);
       } else {
         const wrap = document.createElement('div'); wrap.className = 'ctrl__colors';
         const colors = (S.colors as string[]).map(resolveColor);
@@ -142,6 +147,7 @@ const preset = { ...defaults, ...settings };
   .panel :global(.ctrl__name) { opacity: .85; }
   .panel :global(.ctrl__val) { font-variant-numeric: tabular-nums; opacity: .6; }
   .panel :global(.ctrl input[type='range']) { grid-column: 1 / -1; width: 100%; accent-color: var(--color-blue); }
+  .panel :global(.ctrl__text) { grid-column: 1 / -1; background: var(--color-surface-2); color: inherit; border: 1px solid var(--color-border); border-radius: 0.5rem; padding: 0.375rem 0.5rem; font: inherit; }
   .panel :global(.ctrl select) { background: var(--color-surface-2); color: inherit; border: 1px solid var(--color-border); border-radius: 0.5rem; padding: 0.25rem 0.5rem; font: inherit; }
   .panel :global(.ctrl__colors) { display: flex; gap: 0.25rem; align-items: center; }
   .panel :global(.ctrl__colors input[type='color']) { width: 1.5rem; height: 1.5rem; padding: 0; border: 1px solid var(--color-border); border-radius: 0.375rem; background: none; cursor: pointer; }

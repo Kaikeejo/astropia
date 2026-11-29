@@ -25,7 +25,7 @@ export const CONTROLS: Ctrl[] = [
   { key: 'density', label: 'Amount', type: 'range', min: 0.1, max: 3, step: 0.05 },
   { key: 'dotSize', label: 'Star size', type: 'range', min: 0.5, max: 5, step: 0.1 },
   { key: 'bright', label: 'Big stars', type: 'range', min: 0, max: 1, step: 0.01 },
-  { group: 'Colour' },
+  { group: 'Color' },
   { key: 'colors', label: 'Colours', type: 'colors' },
   { key: 'white', label: 'White stars', type: 'range', min: 0, max: 1, step: 0.01 },
   { group: 'Lines' },

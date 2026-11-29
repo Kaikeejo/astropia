@@ -7,6 +7,7 @@ export type Ctrl =
   | { group: string }
   | { key: string; label: string; type: 'range'; min: number; max: number; step: number }
   | { key: string; label: string; type: 'select'; options: string[] }
+  | { key: string; label: string; type: 'text'; maxLength?: number }
   | { key: 'colors'; label: string; type: 'colors' };
 
 export interface HeroInstance<S = Record<string, any>> {
