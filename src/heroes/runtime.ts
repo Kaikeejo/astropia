@@ -73,6 +73,8 @@ export interface EngineDef<S, St> {
   frame(st: St, s: S, f: Frame): void;
   /** the moment (seconds) shown in thumbnails and with reduced motion */
   stillTime?: number;
+  /** keep the last frame instead of clearing (for trails that fade out themselves) */
+  persist?: boolean;
 }
 
 const FIT_WIDTH = 480; // thumbnails draw the hero as if it were this wide, then scale it down
@@ -88,7 +90,10 @@ export function createEngine<S extends { seed: number; colors: string[] }, St>(d
     const mouse = { x: -1e4, y: -1e4, on: false };
     const still = () => !!opts.still || reduce.matches;
 
-    const build = () => { st = def.setup(S, W, H, random(S.seed)); };
+    const build = () => {
+      st = def.setup(S, W, H, random(S.seed));
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
+    };
     const resize = () => {
       const r = el.getBoundingClientRect();
       const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
@@ -100,7 +105,7 @@ export function createEngine<S extends { seed: number; colors: string[] }, St>(d
     };
     function draw(dt: number) {
       ctx.setTransform(dpr * zoom, 0, 0, dpr * zoom, 0, 0);
-      ctx.clearRect(0, 0, W, H); // transparent: the page shows through
+      if (!def.persist) ctx.clearRect(0, 0, W, H); // transparent: the page shows through
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
       def.frame(st, S, { ctx, W, H, t, dt, mouse, still: still(), colors: S.colors.map((c) => toRgb(resolveColor(c))) });
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
@@ -160,3 +165,33 @@ export function glowSprite(rgb: [number, number, number], hard = 0.15): HTMLCanv
 
 export const COLORS_DEFAULT = ['var(--brand-blue)', 'var(--brand-pink)'];
 export const WHITE: [number, number, number] = [255, 255, 255];
+
+/** Fades whatever is already on the canvas toward transparent (for trails on a see-through canvas). */
+export function fadeCanvas(ctx: CanvasRenderingContext2D, W: number, H: number, amount: number) {
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.fillStyle = `rgba(0,0,0,${Math.max(0, Math.min(1, amount))})`;
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+/** Smooth seeded 3D noise (values roughly 0-1). */
+export function makeNoise(seed: number) {
+  const rnd = random(seed);
+  const p = new Uint8Array(512);
+  const base = Array.from({ length: 256 }, (_, i) => i);
+  for (let i = 255; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [base[i], base[j]] = [base[j], base[i]]; }
+  for (let i = 0; i < 512; i++) p[i] = base[i & 255];
+  const val = new Float32Array(256).map(() => rnd());
+  const fade = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const h = (x: number, y: number, z: number) => val[p[p[p[x & 255] + (y & 255)] + (z & 255)]];
+  return (x: number, y: number, z = 0) => {
+    const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z);
+    const u = fade(x - X), v = fade(y - Y), w = fade(z - Z);
+    return lerp(
+      lerp(lerp(h(X, Y, Z), h(X + 1, Y, Z), u), lerp(h(X, Y + 1, Z), h(X + 1, Y + 1, Z), u), v),
+      lerp(lerp(h(X, Y, Z + 1), h(X + 1, Y, Z + 1), u), lerp(h(X, Y + 1, Z + 1), h(X + 1, Y + 1, Z + 1), u), v),
+      w,
+    );
+  };
+}

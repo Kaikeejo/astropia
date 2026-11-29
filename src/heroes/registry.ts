@@ -9,6 +9,10 @@ const ENGINES: Record<string, () => Promise<{ mount: Mount }>> = {
   constellation: () => import('./space/constellation') as any,
   nebula: () => import('./space/nebula') as any,
   'black-hole': () => import('./space/black-hole') as any,
+  flow: () => import('./lines/flow') as any,
+  waves: () => import('./lines/waves') as any,
+  grid: () => import('./lines/grid') as any,
+  topo: () => import('./lines/topo') as any,
 };
 
 export type HeroEl = HTMLElement & { hero?: HeroInstance; heroReady?: Promise<HeroInstance> };
