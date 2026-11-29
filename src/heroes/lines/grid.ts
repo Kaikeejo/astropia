@@ -117,7 +117,8 @@ export const mount = createEngine<GridSettings, State>({
       }
       if (S.mouse === 'dent' && mouse.on && !still) {
         const ddx = x - mouse.x, ddy = y - mouse.y, d = Math.hypot(ddx, ddy);
-        if (d < S.mouseRadius && d > 0.1) { const k = Math.sin((1 - d / S.mouseRadius) * Math.PI / 2) * S.mouseRadius * 0.18; dx -= (ddx / d) * k; dy -= (ddy / d) * k; }
+        // pull the grid in toward the cursor, smoothly (zero pull right at the cursor, so lines never jump)
+        if (d < S.mouseRadius) { const k = (1 - d / S.mouseRadius) ** 2 * 0.45; dx -= ddx * k; dy -= ddy * k; }
       }
       return [x + dx, y + dy];
     };

@@ -51,8 +51,11 @@ export const mount = createEngine<WavesSettings, State>({
     const step = Math.max(2, W / 240);
     const bulge = (x: number, y: number) => {
       if (S.mouse !== 'bulge' || !mouse.on || still) return 0;
-      const d = Math.hypot(x - mouse.x, y - mouse.y);
-      return d < S.mouseRadius ? Math.cos((d / S.mouseRadius) * Math.PI / 2) ** 2 * 40 * Math.sign(y - mouse.y || 1) : 0;
+      // push lines away from the cursor, smoothly (no push right at the cursor, so lines never jump)
+      const dy = y - mouse.y, d = Math.hypot(x - mouse.x, dy);
+      if (d >= S.mouseRadius) return 0;
+      const k = 1 - d / S.mouseRadius;
+      return dy * k * k * 0.9;
     };
     ctx.lineWidth = S.lineWidth; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
 
