@@ -26,7 +26,7 @@ export const CONTROLS: Ctrl[] = [
   { key: 'spread', label: 'Spread', type: 'range', min: 0.2, max: 1.5, step: 0.01 },
   { key: 'focusY', label: 'Position Y', type: 'range', min: 0, max: 1, step: 0.01 },
   { group: 'Color' },
-  { key: 'colors', label: 'Colours', type: 'colors' },
+  { key: 'colors', label: 'Colors', type: 'colors' },
   { key: 'lineWidth', label: 'Line width', type: 'range', min: 0.25, max: 6, step: 0.05 },
   { key: 'opacity', label: 'Opacity', type: 'range', min: 0.05, max: 1, step: 0.01 },
   { group: 'Motion' },

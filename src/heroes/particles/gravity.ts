@@ -25,7 +25,7 @@ export const CONTROLS: Ctrl[] = [
   { key: 'dotSize', label: 'Dot size', type: 'range', min: 0.5, max: 5, step: 0.05 },
   { key: 'opacity', label: 'Opacity', type: 'range', min: 0.1, max: 1, step: 0.01 },
   { group: 'Color' },
-  { key: 'colors', label: 'Colours', type: 'colors' },
+  { key: 'colors', label: 'Colors', type: 'colors' },
   { key: 'white', label: 'White dots', type: 'range', min: 0, max: 1, step: 0.01 },
   { group: 'Motion' },
   { key: 'speed', label: 'Speed', type: 'range', min: 0.1, max: 3, step: 0.05 },

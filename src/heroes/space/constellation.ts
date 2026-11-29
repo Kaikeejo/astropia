@@ -26,7 +26,7 @@ export const CONTROLS: Ctrl[] = [
   { key: 'dotSize', label: 'Star size', type: 'range', min: 0.5, max: 5, step: 0.1 },
   { key: 'bright', label: 'Big stars', type: 'range', min: 0, max: 1, step: 0.01 },
   { group: 'Color' },
-  { key: 'colors', label: 'Colours', type: 'colors' },
+  { key: 'colors', label: 'Colors', type: 'colors' },
   { key: 'white', label: 'White stars', type: 'range', min: 0, max: 1, step: 0.01 },
   { group: 'Lines' },
   { key: 'linkDistance', label: 'Link distance', type: 'range', min: 40, max: 300, step: 5 },

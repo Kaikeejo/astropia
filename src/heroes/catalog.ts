@@ -12,6 +12,9 @@ import * as topo from './lines/topo';
 import * as particleText from './particles/text';
 import * as gravity from './particles/gravity';
 import * as dots from './particles/dots';
+import * as polyhedra from './shapes/polyhedra';
+import * as geometry from './shapes/geometry';
+import * as tiles from './shapes/tiles';
 
 export const CATALOG: Record<string, { defaults: Record<string, any>; controls: Ctrl[] }> = {
   'pixel-field': { defaults: pixel.DEFAULTS, controls: pixel.CONTROLS },
@@ -26,5 +29,8 @@ export const CATALOG: Record<string, { defaults: Record<string, any>; controls: 
   'particle-text': { defaults: particleText.DEFAULTS, controls: particleText.CONTROLS },
   gravity: { defaults: gravity.DEFAULTS, controls: gravity.CONTROLS },
   dots: { defaults: dots.DEFAULTS, controls: dots.CONTROLS },
+  polyhedra: { defaults: polyhedra.DEFAULTS, controls: polyhedra.CONTROLS },
+  geometry: { defaults: geometry.DEFAULTS, controls: geometry.CONTROLS },
+  tiles: { defaults: tiles.DEFAULTS, controls: tiles.CONTROLS },
 };
 export const ENGINE_NAMES = Object.keys(CATALOG) as [string, ...string[]];

@@ -24,7 +24,7 @@ export const CONTROLS: Ctrl[] = [
   { key: 'scale', label: 'Scale', type: 'range', min: 0.3, max: 3, step: 0.05 },
   { key: 'detail', label: 'Detail', type: 'range', min: 0, max: 1, step: 0.01 },
   { group: 'Color' },
-  { key: 'colors', label: 'Colours', type: 'colors' },
+  { key: 'colors', label: 'Colors', type: 'colors' },
   { key: 'lineWidth', label: 'Line width', type: 'range', min: 0.25, max: 4, step: 0.05 },
   { key: 'opacity', label: 'Opacity', type: 'range', min: 0.05, max: 1, step: 0.01 },
   { key: 'fade', label: 'Edge fade', type: 'range', min: 0, max: 1, step: 0.01 },

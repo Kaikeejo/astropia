@@ -55,7 +55,7 @@ export const CONTROLS: Ctrl[] = [
   { key: 'focusX', label: 'Position X', type: 'range', min: 0, max: 1, step: 0.01 },
   { key: 'focusY', label: 'Position Y', type: 'range', min: 0, max: 1, step: 0.01 },
   { group: 'Color' },
-  { key: 'colors', label: 'Colours', type: 'colors' },
+  { key: 'colors', label: 'Colors', type: 'colors' },
   { key: 'colorMode', label: 'Colour mode', type: 'select', options: ['mixed', 'split', 'solo'] },
   { key: 'highlights', label: 'White pixels', type: 'range', min: 0, max: 40, step: 1 },
   { group: 'Pixels' },

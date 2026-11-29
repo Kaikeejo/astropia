@@ -27,7 +27,7 @@ export const CONTROLS: Ctrl[] = [
   { key: 'glow', label: 'Glow', type: 'range', min: 0, max: 2, step: 0.01 },
   { key: 'opacity', label: 'Opacity', type: 'range', min: 0.05, max: 1, step: 0.01 },
   { group: 'Color' },
-  { key: 'colors', label: 'Colours', type: 'colors' },
+  { key: 'colors', label: 'Colors', type: 'colors' },
   { key: 'white', label: 'White sparks', type: 'range', min: 0, max: 1, step: 0.01 },
   { group: 'Shape' },
   { key: 'spread', label: 'Size', type: 'range', min: 0.3, max: 2, step: 0.01 },

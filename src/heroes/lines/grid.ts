@@ -26,7 +26,7 @@ export const CONTROLS: Ctrl[] = [
   { key: 'sun', label: 'Sun', type: 'range', min: 0, max: 2, step: 0.05 },
   { key: 'warp', label: 'Warp', type: 'range', min: 0, max: 3, step: 0.05 },
   { group: 'Color' },
-  { key: 'colors', label: 'Colours', type: 'colors' },
+  { key: 'colors', label: 'Colors', type: 'colors' },
   { key: 'lineWidth', label: 'Line width', type: 'range', min: 0.25, max: 4, step: 0.05 },
   { key: 'opacity', label: 'Opacity', type: 'range', min: 0.05, max: 1, step: 0.01 },
   { key: 'fade', label: 'Fade', type: 'range', min: 0, max: 1, step: 0.01 },

@@ -25,7 +25,7 @@ export const CONTROLS: Ctrl[] = [
   { key: 'focusX', label: 'Position X', type: 'range', min: 0, max: 1, step: 0.01 },
   { key: 'focusY', label: 'Position Y', type: 'range', min: 0, max: 1, step: 0.01 },
   { group: 'Dots' },
-  { key: 'colors', label: 'Colours', type: 'colors' },
+  { key: 'colors', label: 'Colors', type: 'colors' },
   { key: 'dotSize', label: 'Dot size', type: 'range', min: 0.5, max: 4, step: 0.05 },
   { key: 'spacing', label: 'Spacing', type: 'range', min: 0.6, max: 3, step: 0.05 },
   { key: 'opacity', label: 'Opacity', type: 'range', min: 0.1, max: 1, step: 0.01 },

@@ -31,7 +31,7 @@ export const CONTROLS: Ctrl[] = [
   { key: 'drift', label: 'Pull in direction', type: 'range', min: 0, max: 1, step: 0.01 },
   { key: 'spawn', label: 'Start from', type: 'select', options: ['anywhere', 'bottom', 'left'] },
   { group: 'Color' },
-  { key: 'colors', label: 'Colours', type: 'colors' },
+  { key: 'colors', label: 'Colors', type: 'colors' },
   { key: 'white', label: 'White lines', type: 'range', min: 0, max: 1, step: 0.01 },
   { group: 'Lines' },
   { key: 'trail', label: 'Trail length', type: 'range', min: 0, max: 0.98, step: 0.01 },
